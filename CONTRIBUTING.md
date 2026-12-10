@@ -3,13 +3,13 @@
 ## Prerequisites
 
 [PlasmaPy's website](https://www.plasmapy.org) is built using the
-[Nikola](https://getnikola.com/) static website generator. In order to build
-the website locally on your computer, you will need to [install
-Nikola](https://getnikola.com/getting-started.html#install). This may
-be done for your local Python installation using `pip`.
+[Nikola](https://getnikola.com/) static website generator. Dependencies
+are declared in `pyproject.toml` and locked in `uv.lock`. To build
+the website locally, [install uv](https://docs.astral.sh/uv/getting-started/installation/)
+and sync the locked environment:
 
 ```bash
-pip install nikola
+uv sync --locked
 ```
 
 ## Resources
@@ -79,7 +79,7 @@ Nikola's source files are located on the `main` git branch, and the built HTML f
 4. Build and preview the website using
 
    ```bash
-   nikola auto --browser
+   uv run --locked nikola auto --browser
 
    ```
 

@@ -7,7 +7,7 @@ jobs:
     - checkout
     - run:
         name: Install nikola
-        command: pip install nikola
+        command: pip install -r requirements.txt
     - run:
         name: Build website with STRIP_INDEXES=False
         command: |

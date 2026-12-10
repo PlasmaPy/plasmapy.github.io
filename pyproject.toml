@@ -1,3 +1,16 @@
+[project]
+name = "plasmapy-website"
+version = "0.1.0"
+description = "PlasmaPy website"
+requires-python = ">=3.11"
+dependencies = [
+    "Nikola[extras]",
+    "webassets",
+]
+
+[tool.uv]
+package = false
+
 [ tool.gilesbot ]
     [ tool.gilesbot.circleci_artifacts.website ]
         url = "web/output/index.html"

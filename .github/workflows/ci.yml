@@ -33,7 +33,6 @@ jobs:
     - name: Install uv and set the Python version
       uses: astral-sh/setup-uv@v7
       with:
-        version: 0.9.23
         python-version: '3.14'
         enable-cache: true
 
