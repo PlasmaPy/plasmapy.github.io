@@ -1,3 +1,20 @@
+[project]
+name = "plasmapy-github-io"
+version = "0.1.0"
+description = "Source for the PlasmaPy website, built with Nikola"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "Nikola[extras]",
+    "webassets",
+]
+
+# This repository is not a distributable Python package; it is a
+# Nikola site whose dependencies are pinned in uv.lock for
+# reproducible builds (see CONTRIBUTING.md).
+[tool.uv]
+package = false
+
 [ tool.gilesbot ]
     [ tool.gilesbot.circleci_artifacts.website ]
         url = "web/output/index.html"
