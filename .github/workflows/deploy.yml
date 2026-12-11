@@ -6,6 +6,10 @@ on:
     - main
   workflow_dispatch:
 
+# Allow this workflow to push the built site to the deploy branch.
+permissions:
+  contents: write
+
 jobs:
   nikola_build:
     runs-on: ubuntu-latest
@@ -14,8 +18,36 @@ jobs:
 
     - name: Check out
       uses: actions/checkout@v6
-
-    - name: Build and Deploy Nikola
-      uses: getnikola/nikola-action@v8
       with:
-        dry_run: false
+        fetch-depth: 0
+
+    - name: Install uv and set the Python version
+      uses: astral-sh/setup-uv@v7
+      with:
+        version: 0.9.23
+        python-version: '3.14'
+        enable-cache: true
+
+    # Replicate the branch/remote preparation that the
+    # getnikola/nikola-action entrypoint performs before running
+    # `nikola github_deploy`: fetch the deploy branch, return to the
+    # source branch, and point Nikola at the token-authenticated
+    # `ghpages` remote (see GITHUB_* settings in conf.py).
+    - name: Prepare the deploy branch
+      run: |
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        git remote add ghpages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+        git fetch ghpages deploy
+        git checkout -b deploy --track ghpages/deploy || true
+        git pull ghpages deploy || true
+        git checkout main
+        printf '\nGITHUB_REMOTE_NAME = "ghpages"\nGITHUB_COMMIT_SOURCE = False\n' >> conf.py
+
+    - name: Install locked dependencies
+      run: uv sync --locked --no-dev
+
+    - name: Build website
+      run: uv run --locked --no-sync nikola build
+
+    - name: Deploy website
+      run: uv run --locked --no-sync nikola github_deploy

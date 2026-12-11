@@ -6,13 +6,15 @@ jobs:
     steps:
     - checkout
     - run:
-        name: Install nikola
-        command: pip install nikola
+        name: Install locked dependencies
+        command: |
+          pip install uv
+          uv sync --locked --no-dev
     - run:
         name: Build website with STRIP_INDEXES=False
         command: |
           echo "STRIP_INDEXES=False" >> conf.py
-          nikola build
+          uv run --locked --no-sync nikola build
     - store_artifacts:
         path: output
     - run:

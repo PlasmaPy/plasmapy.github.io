@@ -25,6 +25,9 @@ jobs:
         - name: Perform Nikola checks
           nox_session: check
 
+        - name: Validate uv.lock
+          nox_session: validate_lockfile
+
     steps:
 
     - name: Checkout code

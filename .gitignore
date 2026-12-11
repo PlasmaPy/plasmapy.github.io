@@ -19,6 +19,7 @@ web/.doit.db.dir
 \#*
 *.egg
 .venv
+.nox
 venv
 ENV
 .\#*

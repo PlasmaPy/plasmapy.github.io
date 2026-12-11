@@ -5,17 +5,23 @@
 [PlasmaPy's website](https://www.plasmapy.org) is built using the
 [Nikola](https://getnikola.com/) static website generator. In order to build
 the website locally on your computer, you will need to [install
-Nikola](https://getnikola.com/getting-started.html#install). This may
-be done for your local Python installation using `pip`.
+uv](https://docs.astral.sh/uv/getting-started/installation/). The website's
+Python dependencies are declared in the `[project]` table of
+`pyproject.toml` (`Nikola[extras]` and `webassets`) and pinned exactly in
+`uv.lock`, a cross-platform lockfile that works across Python versions and
+operating systems, so that website builds are reproducible.
+
+Install the locked dependencies into a local virtual environment with:
 
 ```bash
-pip install nikola
+uv sync --locked
 ```
 
 ## Resources
 
 - [git](https://git-scm.com/)
 - [Nikola documentation](https://getnikola.com/documentation.html)
+- [uv documentation](https://docs.astral.sh/uv/)
 - [Markdown guide](https://www.markdownguide.org/)
 
 ## Getting started
@@ -79,14 +85,22 @@ Nikola's source files are located on the `main` git branch, and the built HTML f
 4. Build and preview the website using
 
    ```bash
-   nikola auto --browser
+   uv run nikola auto --browser
 
    ```
 
-5. [Create a pull request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request)
+5. To add or remove a dependency, use `uv add <package>` or
+   `uv remove <package>` (which updates both `pyproject.toml` and
+   `uv.lock`), or upgrade the pinned dependencies with
+   `uv lock --upgrade` (equivalently, `nox -s lock`). Commit the
+   updated `uv.lock` along with your changes. You can check that
+   `uv.lock` is consistent with `pyproject.toml` with
+   `uv lock --check` (equivalently, `nox -s validate_lockfile`).
+
+6. [Create a pull request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request)
    to the `main` branch.
 
-6. The website will be rebuilt automatically after the pull request is merged.
+7. The website will be rebuilt automatically after the pull request is merged.
    After five to ten minutes, check that the website is functioning nominally.
 
 ## Getting help
