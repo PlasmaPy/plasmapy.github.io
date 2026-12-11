@@ -57,6 +57,15 @@ events. PlasmaPy's [**contributor guide**] covers [getting ready to
 contribute][getting ready to contribute], the [code contribution workflow], [coding guidelines],
 [writing tests], and [writing documentation].
 
+## Cite PlasmaPy
+
+If you use PlasmaPy for research resulting in a publication, please
+cite PlasmaPy. It really helps support the project! Citing software
+used in research provides credit to its authors, promotes open science
+and scientific reproducibility, and helps open source projects
+demonstrate to funding agencies that continued development should be
+supported. See the [citation instructions] for details.
+
 ## Acknowledgments
 
 Development of PlasmaPy has been supported by the U.S. National Science
@@ -65,6 +74,7 @@ NASA, and Google Summer of Code, with many contributions from the
 broader plasma physics and open source communities.
 
 [**contributor guide**]: https://docs.plasmapy.org/en/latest/contributing/index.html
+[citation instructions]: https://docs.plasmapy.org/en/stable/about/citation.html
 [code contribution workflow]: https://docs.plasmapy.org/en/latest/contributing/workflow.html
 [coding guidelines]: https://docs.plasmapy.org/en/latest/contributing/coding_guide.html
 [community meeting]: https://www.plasmapy.org/meetings/weekly/
