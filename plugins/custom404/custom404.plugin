@@ -1,0 +1,12 @@
+[Core]
+Name = custom404
+Module = custom404
+
+[Nikola]
+PluginCategory = Task
+MinVersion = 8.0.0
+
+[Documentation]
+Author = PlasmaPy Developers
+Version = 1.0
+Description = Renders templates/404.tmpl to 404.html in the site root.
